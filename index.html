@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Машинка с анимацией</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            background: linear-gradient(to bottom, #87CEEB 60%, #228B22 60%);
+            overflow: hidden;
+        }
+        
+        /* Дорога */
+        .road {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            height: 100px;
+            background: #333;
+        }
+        
+        .road::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: repeating-linear-gradient(
+                to right,
+                #fff 0,
+                #fff 20px,
+                transparent 20px,
+                transparent 40px
+            );
+        }
+        
+        /* Солнце */
+        .sun {
+            position: absolute;
+            top: 50px;
+            right: 100px;
+            width: 60px;
+            height: 60px;
+            background: #FFD700;
+            border-radius: 50%;
+            box-shadow: 0 0 30px #FFA500;
+        }
+        
+        /* Дерево */
+        .tree {
+            position: absolute;
+            bottom: 100px;
+            right: 200px;
+        }
+        
+        .tree-trunk {
+            width: 10px;
+            height: 50px;
+            background: #8B4513;
+            margin: 0 auto;
+        }
+        
+        .tree-top {
+            width: 60px;
+            height: 60px;
+            background: #228B22;
+            border-radius: 50%;
+            margin-top: -30px;
+        }
+        
+        /* Машинка */
+        .car-container {
+            position: absolute;
+            bottom: 50px;
+            left: -200px;
+            width: 200px;
+            height: 80px;
+            animation: drive 5s ease-in-out forwards;
+        }
+        
+        .car {
+            position: relative;
+            width: 100%;
+            height: 100%;
+        }
+        
+        .car-body {
+            position: absolute;
+            width: 100%;
+            height: 50px;
+            background: #FF4136;
+            border-radius: 15px 15px 0 0;
+            bottom: 0;
+        }
+        
+        .car-top {
+            position: absolute;
+            width: 70%;
+            height: 40px;
+            background: #FF4136;
+            border-radius: 10px 10px 0 0;
+            top: 10px;
+            left: 15%;
+        }
+        
+        .window {
+            position: absolute;
+            width: 60%;
+            height: 25px;
+            background: #87CEEB;
+            border-radius: 5px;
+            top: 15px;
+            left: 20%;
+        }
+        
+        .wheel {
+            position: absolute;
+            width: 30px;
+            height: 30px;
+            background: #333;
+            border-radius: 50%;
+            bottom: -15px;
+            border: 3px solid #666;
+        }
+        
+        .wheel::after {
+            content: '';
+            position: absolute;
+            width: 15px;
+            height: 15px;
+            background: #FFF;
+            border-radius: 50%;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+        
+        .front-wheel {
+            right: 20px;
+        }
+        
+        .back-wheel {
+            left: 20px;
+        }
+        
+        /* Анимация движения */
+        @keyframes drive {
+            0% {
+                left: -200px;
+            }
+            100% {
+                left: calc(100% - 250px); /* Останавливается за 50px до правого края */
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="sun"></div>
+    <div class="tree">
+        <div class="tree-top"></div>
+        <div class="tree-trunk"></div>
+    </div>
+    <div class="road"></div>
+    <div class="car-container">
+        <div class="car">
+            <div class="car-body"></div>
+            <div class="car-top"></div>
+            <div class="window"></div>
+            <div class="wheel front-wheel"></div>
+            <div class="wheel back-wheel"></div>
+        </div>
+    </div>
+</body>
+</html>
